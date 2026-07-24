@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solom Media - خدمات تصميم المواقع والأنظمة الذكية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0f172a, #172554);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff2a5f;
+            box-shadow: 0 4px 25px rgba(255, 42, 95, 0.25);
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            color: #00f0ff;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.7);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* شريط الإحصائيات */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00ff87;
+            text-shadow: 0 0 10px rgba(0, 255, 135, 0.6);
+        }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .category-menu {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: rgba(15, 23, 42, 0.8);
+            color: #94a3b8;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 11px 24px;
+            border-radius: 25px;
+            font-size: 0.98rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: #00f0ff;
+            color: #0f172a;
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            position: relative;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.96) 100%);
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #00f0ff;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+        }
+
+        .card:hover::before {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+        }
+
+        .card-1 { background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=600&auto=format&fit=crop'); }
+        .card-2 { background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop'); }
+        .card-3 { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop'); }
+        .card-4 { background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop'); }
+        .card-vip { 
+            background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=600&auto=format&fit=crop'); 
+            border-color: #ff2a5f !important;
+        }
+        .card-system { 
+            background-image: url('https://images.unsplash.com/photo-1556742049-0a67568d0d9f?q=80&w=600&auto=format&fit=crop'); 
+            border-color: #00ff87 !important;
+        }
+
+        .card h3 {
+            color: #ff2a5f;
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+            text-shadow: 0 0 8px rgba(255, 42, 95, 0.5);
+        }
+
+        .delivery-time {
+            color: #00ff87;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: rgba(0, 255, 135, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 135, 0.3);
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin-bottom: 15px;
+        }
+
+        .details-list {
+            list-style: none;
+            margin-bottom: 20px;
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+
+        .details-list li { margin-bottom: 8px; }
+        .details-list li::before {
+            content: "✓ ";
+            color: #00ff87;
+            font-weight: bold;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #00f0ff;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-book {
+            width: 100%;
+            background-color: transparent;
+            color: #00ff87;
+            border: 2px solid #00ff87;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(0, 255, 135, 0.5);
+        }
+
+        .btn-book:hover {
+            background-color: #00ff87;
+            color: #0f172a;
+            box-shadow: 0 0 20px rgba(0, 255, 135, 0.7);
+            text-shadow: none;
+        }
+
+        /* معرض الأعمال */
+        .portfolio-section {
+            margin-top: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 35px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #00f0ff;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 42, 95, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff2a5f;
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.4);
+        }
+
+        .portfolio-card h4 {
+            color: #00ff87;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-card p {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+        }
+
+        /* قسم ليه تختارنا */
+        .why-us-section {
+            margin-top: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 35px 20px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .why-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .why-card h4 {
+            color: #ff2a5f;
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+        }
+
+        /* قسم التقييمات */
+        .reviews-section {
+            margin-top: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 35px 20px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(0, 255, 135, 0.25);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .review-stars {
+            color: #ffd700;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: #00f0ff;
+            font-weight: bold;
+            font-size: 0.88rem;
+        }
+
+        /* قسم فوائد الموقع */
+        .benefits-section {
+            margin-top: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 35px 20px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .benefit-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(0, 255, 135, 0.25);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff87;
+        }
+
+        .benefit-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card h4 {
+            color: #00ff87;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+        }
+
+        /* خطوات العمل والدفع */
+        .process-section {
+            margin-top: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step-box {
+            flex: 1;
+            min-width: 220px;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 42, 95, 0.3);
+        }
+
+        .step-box h4 {
+            color: #ff2a5f;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        /* الأسئلة الشائعة */
+        .faq-section {
+            margin-top: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 35px 20px;
+        }
+
+        .faq-item {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 42, 95, 0.3);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+        }
+
+        .faq-question {
+            color: #ff2a5f;
+            font-size: 1.05rem;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .faq-answer {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        /* النافذة المنبثقة Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #1e293b;
+            border: 2px solid #00f0ff;
+            border-radius: 18px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #ff2a5f;
+            font-size: 1.8rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-title {
+            color: #00f0ff;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ff2a5f;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #0f172a;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff2a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #e01e4f;
+            box-shadow: 0 0 25px rgba(255, 42, 95, 0.7);
+        }
+
+        .float-whatsapp {
+            position: fixed;
+            width: 55px;
+            height: 55px;
+            bottom: 25px;
+            left: 25px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .float-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(9, 13, 22, 0.95);
+            color: #94a3b8;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 240, 255, 0.3);
+            font-size: 1rem;
+        }
+
+        .neon-engineer {
+            color: #00f0ff;
+            font-weight: bold;
+            font-size: 1.15rem;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+
+        .neon-phone {
+            color: #00ff87;
+            font-weight: bold;
+            font-size: 1.1rem;
+            direction: ltr;
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(0, 255, 135, 0.8), 0 0 20px rgba(0, 255, 135, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SOLOM MEDIA 🌐</h1>
+        <p>تصميم وتطوير المواقع والأنظمة الإلكترونية للمحلات والشركات</p>
+    </header>
+
+    <div class="container">
+
+        <!-- شريط الإحصائيات -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number">+50</div>
+                <div class="stat-label">موقع وسيستم تم تسليمه</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">رضا العملاء وسرعة التنفيذ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">دعم وتحديثات سريعة</div>
+            </div>
+        </div>
+
+        <div class="category-menu">
+            <button class="tab-btn active" onclick="filterServices('all', this)">✨ جميع العروض</button>
+            <button class="tab-btn" onclick="filterServices('basic', this)">🚀 باقات المواقع</button>
+            <button class="tab-btn" onclick="filterServices('vip', this)">👑 باقات VIP والأنظمة</button>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- باقة 1 -->
+            <div class="card card-1" data-category="basic">
+                <div class="card-content">
+                    <div>
+                        <h3>1️⃣ الباقة المبتدئة (Basic)</h3>
+                        <span class="delivery-time">⚡ تسليم فوري: خلال 2 إلى 4 ساعات</span>
+                        <p>موقع بسيط جداً وعصري مناسب كبداية سريعة ومختصرة للمحلات أو الأنشطة الفردية.</p>
+                        <ul class="details-list">
+                            <li>صفحة واحدة تعريفية بسيطة.</li>
+                            <li>عرض البيانات ورقم الواتساب.</li>
+                            <li>رابط معاينة مباشر وسريع.</li>
+                            <li>تصميم متجاوب مع الموبايل.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price">السعر: 250 جنيه</div>
+                        <button class="btn-book" onclick="openBookingModal('الباقة المبتدئة - 250 جنيه')">حجز وتأكيد الطلب 📝</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- باقة 2 -->
+            <div class="card card-2" data-category="basic">
+                <div class="card-content">
+                    <div>
+                        <h3>2️⃣ الباقة الاقتصادية (Standard)</h3>
+                        <span class="delivery-time">🚀 تسليم سريع: خلال 6 إلى 12 ساعة</span>
+                        <p>موقع متكامل لعرض منتجاتك أو خدماتك بشكل أنيق مع أزرار تواصل مباشرة.</p>
+                        <ul class="details-list">
+                            <li>صفحة رئيسية متكاملة.</li>
+                            <li>عرض كروت الخدمات أو المنتجات.</li>
+                            <li>زر تواصل مباشر للواتساب.</li>
+                            <li>شكل نيون أو كلاسيك حسب الطلب.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price">السعر: 500 جنيه</div>
+                        <button class="btn-book" onclick="openBookingModal('الباقة الاقتصادية - 500 جنيه')">حجز وتأكيد الطلب 📝</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- باقة 3 -->
+            <div class="card card-3" data-category="vip">
+                <div class="card-content">
+                    <div>
+                        <h3>3️⃣ باقة الأعمال (Advanced)</h3>
+                        <span class="delivery-time">💼 مدة الإنشاء: خلال 24 ساعة فقط</span>
+                        <p>متجر أو موقع مميز يحتوي على أقسام منسقة ونموذج حجز واستقبال طلبات للعملاء.</p>
+                        <ul class="details-list">
+                            <li>تصميم متعدد الأقسام والخدمات.</li>
+                            <li>نموذج (Form) لحجز الطلبات.</li>
+                            <li>ربط الرسائل أوتوماتيكياً بالواتساب.</li>
+                            <li>تسريع تحميل الصفحة وتنسيق ممتاز.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price">السعر: 750 جنيه</div>
+                        <button class="btn-book" onclick="openBookingModal('باقة الأعمال - 750 جنيه')">حجز وتأكيد الطلب 📝</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- باقة 4 -->
+            <div class="card card-4" data-category="vip">
+                <div class="card-content">
+                    <div>
+                        <h3>4️⃣ الباقة الاحترافية (Pro VIP)</h3>
+                        <span class="delivery-time">🔥 مدة الإنشاء: 24 إلى 48 ساعة</span>
+                        <p>أعلى مستوى لموقع إلكتروني كامل المميزات بتصميم نيون عصري ونوافذ منبثقة تفاعلية.</p>
+                        <ul class="details-list">
+                            <li>متجر إلكتروني / موقع متكامل بكل التفاصيل.</li>
+                            <li>نوافذ منبثقة (Modals) لتأكيد الطلب.</li>
+                            <li>رابط سريع + جاهزية لربط دومينك الخاص مستقبلاً.</li>
+                            <li>دعم وتعديلات مجانية بعد التسليم.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price">السعر: 1000 جنيه</div>
+                        <button class="btn-book" onclick="openBookingModal('الباقة الاحترافية - 1000 جنيه')">حجز وتأكيد الطلب 📝</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- باقة المتجر الشامل -->
+            <div class="card card-vip" data-category="vip">
+                <div class="card-content">
+                    <div>
+                        <h3>👑 باقة المتجر الشامل (Ultimate)</h3>
+                        <span class="delivery-time">👑 مدة الإنشاء: خلال 48 ساعة فقط</span>
+                        <p>تصميم متجر كامل وتنسيق متطور مع كارت عمل ديجيتال ومميزات VIP.</p>
+                        <ul class="details-list">
+                            <li>تصميم متجر / موقع كامل ومتعدد الصفحات.</li>
+                            <li>كارت عمل ديجيتال (Digital Business Card) هدية.</li>
+                            <li>ربط بجميع وسائل التواصل الاجتماعي.</li>
+                            <li>تنسيقات وألوان متقدمة ومخصصة.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price">السعر: 1500 جنيه</div>
+                        <button class="btn-book" onclick="openBookingModal('باقة المتجر الشامل - 1500 جنيه')">حجز وتأكيد الطلب 📝</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- باقة سيستم البيع والشراء -->
+            <div class="card card-system" data-category="vip">
+                <div class="card-content">
+                    <div>
+                        <h3>💻 سيستم إدارة المبيعات والمخازن (POS)</h3>
+                        <span class="delivery-time">⚡ مدة التنفيذ: 3 إلى 7 أيام</span>
+                        <p>سيستم برمجيات مخصص لإدارة حركة البيع، المشتريات، والجرد بدقة واحترافية.</p>
+                        <ul class="details-list">
+                            <li>تسجيل كافة المنتجات والأصناف بسهولة.</li>
+                            <li>كاشير سريع وإصدار وطباعة الفواتير.</li>
+                            <li>إدارة المخزون وتنبيهات فورية بنواقص البضاعة.</li>
+                            <li>تقارير شاملة للأرباح وحسابات العملاء.</li>
+                            <li>يعمل أونلاين وأوفلاين على الكمبيوتر والموبايل.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price" style="color: #00ff87;">السعر: من 500 إلى 5000 جنيه (حسب درجة الاحترافية)</div>
+                        <button class="btn-book" onclick="openBookingModal('طلب تصميم سيستم بيع وشراء')" style="border-color: #00f0ff; color: #00f0ff;">طلب تفاصيل السيستم 💻</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- معرض أعمال سابقة -->
+        <div class="portfolio-section">
+            <h2 class="section-title">🎨 نماذج ومعاينات لأعمالنا</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <h4>📱 موقع اكسسوارات وموبايلات</h4>
+                    <p>عرض المنتجات بتصميم نيون عصري وزر طلب مباشر على الواتساب.</p>
+                    <button class="btn-book" onclick="openBookingModal('استفسار عن نماذج المحلات')">طلب موقع مماثل 🚀</button>
+                </div>
+                <div class="portfolio-card">
+                    <h4>☕ موقع كافيه / مطعم</h4>
+                    <p>عرض قائمة المأكولات والمشروبات بالأسعار مع زر حجز الطاولات.</p>
+                    <button class="btn-book" onclick="openBookingModal('استفسار عن نماذج المطاعم')">طلب موقع مماثل 🚀</button>
+                </div>
+                <div class="portfolio-card">
+                    <h4>💻 سيستم إدارة محل وسوبر ماركت</h4>
+                    <p>واجهة كاشير مع إدارة المخزون وحسابات الأرباح والتقارير.</p>
+                    <button class="btn-book" onclick="openBookingModal('استفسار عن نماذج السيستم')">طلب سيستم مماثل 💻</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم ليه تختارنا -->
+        <div class="why-us-section">
+            <h2 class="section-title">🤝 ليه تختار Solom Media؟</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h4>⚡ تسليم قياسي</h4>
+                    <p>الموقع أو السيستم بيجهز في وقت قياسي عشان تبدأ شغلك بدون إضاعة وقت.</p>
+                </div>
+                <div class="why-card">
+                    <h4>💰 أسعار منافسة</h4>
+                    <p>باقات تبدأ من 250 جنيه فقط لتناسب جميع الأنشطة التجارية والميزانيات.</p>
+                </div>
+                <div class="why-card">
+                    <h4>🛠️ دعم وتحديثات</h4>
+                    <p>تعديلات وتحديثات مجانية بعد التسليم لضمان عمل موقعك أو سيستمك بكفاءة عالية.</p>
+                </div>
+                <div class="why-card">
+                    <h4>📱 متوافق 100%</h4>
+                    <p>تصاميم عصرية تعمل بسلاسة وسرعة فائقة على جميع أجهزة الموبايل والكمبيوتر.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم تقييمات العملاء -->
+        <div class="reviews-section">
+            <h2 class="section-title">⭐ آراء العملاء وتجاربهم</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"سرعة ممتازة في التسليم والموقع شكله شيك جداً وساعدني أزود المبيعات على الواتساب."</div>
+                    <div class="review-author">— أحمد (صاحب محل اكسسوارات)</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"السيستم فرق معايا جداً في جرد البضاعة وحساب الأرباح اليومية في المحل بسهولة."</div>
+                    <div class="review-author">— محمود (صاحب محل تجاري)</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"باقة VIP بـ 1000 جنيه كانت اختيار ممتاز جداً وشاملة كل اللي محتاجه لشغلي."</div>
+                    <div class="review-author">— مينا (متجر إلكتروني)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم فوائد الموقع للعميل -->
+        <div class="benefits-section">
+            <h2 class="section-title">💡 ليه التواجد الإلكتروني مهم جداً لشغلك؟</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon">⭐</div>
+                    <h4>مصداقية وثقة عالية</h4>
+                    <p>وجود موقع أو سيستم يبني انطباعاً احترافياً ويجعل العميل يثق في التعامل معك فوراً.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">⏰</div>
+                    <h4>شغال 24 ساعة</h4>
+                    <p>موقعك يستقبل العملاء ويعرض منتجاتك وخدماتك طوال اليوم حتى وأنت نائم.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">📱</div>
+                    <h4>سهولة التواصل والطلب</h4>
+                    <p>أزرار تواصل مباشرة للواتساب والاتصال تجعل طلب المنتج أو الخدمة بضغطة زر واحدة.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🚀</div>
+                    <h4>تفوق على منافسيك</h4>
+                    <p>امتلاك موقع أو نظام إدارة حديث يجعلك تسبق منافسيك الذين يعتمدون على الطرق القديمة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم خطوات العمل والدفع -->
+        <div class="process-section">
+            <h2 class="section-title">⚙️ خطوات العمل وطرق الدفع السريعة</h2>
+            <div class="process-steps">
+                <div class="step-box">
+                    <h4>1️⃣ حجز الباقة أو السيستم</h4>
+                    <p>اختار العرض المناسب واضغط حجز وسجل بياناتك المبدئية.</p>
+                </div>
+                <div class="step-box">
+                    <h4>2️⃣ الدفع والتأكيد</h4>
+                    <p>التحويل السريع عبر <b>InstaPay</b> أو <b>فودافون كاش</b> لبدء التنفيذ فوراً.</p>
+                </div>
+                <div class="step-box">
+                    <h4>3️⃣ الاستلام والتشغيل 🚀</h4>
+                    <p>استلام رابط موقعك أو السيستم جاهز ومرفوع للتجربة والمعاينة فوراً.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الأسئلة الشائعة -->
+        <div class="faq-section">
+            <h2 class="section-title">❓ الأسئلة الشائعة</h2>
+            <div class="faq-item">
+                <div class="faq-question">1. إزاي بستلم موقعي أو السيستم بعد التنفيذ؟</div>
+                <div class="faq-answer">بتبعتلك رابط مباشر لسلسلة من المعاينات، ولما تعتمد العمل نهائياً بتستلم الرابط والبيانات الخاصة بك شغال 100%.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">2. هل السيستم أو الموقع بيفتح كويس من الموبايل؟</div>
+                <div class="faq-answer">بالتأكيد، كل تصاميمنا ومتطلباتنا متجاوبة تماماً (Responsive) وتعمل بكفاءة عالية على جميع أجهزة الموبايل والتابلت والكمبيوتر.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">3. لو حبيت أعدل بيانات أو أسعار أو أصناف بعد التسليم؟</div>
+                <div class="faq-answer">نوفر دعم وتعديلات مجانية بعد التسليم لضمان رضاك الكامل وتحديث بياناتك في أي وقت.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">4. ما هي طرق الدفع المتاحة؟</div>
+                <div class="faq-answer">يمكنك الدفع بسهولة وسرعة عن طريق InstaPay أو فودافون كاش (Vodafone Cash).</div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="https://wa.me/201201341815?text=السلام%20علیکم،%20حابب%20أستفسر%20عن%20الخدمات" class="float-whatsapp" target="_blank">
+        💬
+    </a>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBookingModal()">&times;</span>
+            <h3 class="modal-title" id="modalServiceName">حجز خدمة جديدة</h3>
+            
+            <form id="modalForm">
+                <div class="form-group">
+                    <label>الاسم الكامل:</label>
+                    <input type="text" id="clientName" placeholder="اكتب اسمك هنا..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label>رقم الهاتف (للتواصل):</label>
+                    <input type="tel" id="clientPhone" placeholder="01201341815" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ملاحظات أو تفاصيل المشتريات / الموقع المطلوب:</label>
+                    <textarea id="clientNotes" rows="3" placeholder="اكتب نوع مجالك، المحل، أو المميزات المطلوب توافرها بالسيستم..."></textarea>
+                </div>
+
+                <button type="button" class="btn-submit" onclick="sendBookingToWhatsApp()">إرسال الطلب على الواتساب 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © Solom Media 2026</p>
+        <p style="margin-top: 8px;">
+            تطوير وتنفيذ: <span class="neon-engineer">مهندس إسلام</span> | للتواصل المباشر: <span class="neon-phone">01201341815</span>
+        </p>
+    </footer>
+
+    <script>
+        var selectedService = "";
+
+        function filterServices(category, btnElement) {
+            var buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            btnElement.classList.add('active');
+
+            var cards = document.querySelectorAll('.card');
+            cards.forEach(function(card) {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openBookingModal(serviceName) {
+            selectedService = serviceName;
+            document.getElementById("modalServiceName").innerText = "حجز: " + serviceName;
+            document.getElementById("bookingModal").style.display = "flex";
+        }
+
+        function closeBookingModal() {
+            document.getElementById("bookingModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById("bookingModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        function sendBookingToWhatsApp() {
+            var name = document.getElementById("clientName").value;
+            var phone = document.getElementById("clientPhone").value;
+            var notes = document.getElementById("clientNotes").value;
+
+            if (name === "" || phone === "") {
+                alert("برجاء كتابة الاسم ورقم الهاتف!");
+                return;
+            }
+
+            var myNumber = "201201341815";
+            var message = "طلب خدمة جديدة 🚀%0A" +
+                          "📌 الخدمة / الباقة المختارة: " + encodeURIComponent(selectedService) + "%0A" +
+                          "👤 الاسم: " + encodeURIComponent(name) + "%0A" +
+                          "📞 الهاتف: " + encodeURIComponent(phone) + "%0A" +
+                          "📝 التفاصيل المطلوبة: " + encodeURIComponent(notes || "لا يوجد ملاحظات إضافية");
+
+            var whatsappUrl = "https://wa.me/" + myNumber + "?text=" + message;
+            window.open(whatsappUrl, '_blank');
+            closeBookingModal();
+        }
+    </script>
+
+</body>
+</html>
